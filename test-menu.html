@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Test - FoodieExpress</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Additional debugging styles */
+    .debug-info {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      z-index: 1000;
+    }
+    
+    .error-message {
+      background: #fee;
+      border: 1px solid #fcc;
+      color: #c00;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Debug Info -->
+  <div class="debug-info" id="debugInfo">
+    Loading debug info...
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+      <div class="nav-container">
+          <div class="nav-brand">
+              <a href="index.html">
+                  <h1>FoodieExpress</h1>
+              </a>
+          </div>
+          <div class="nav-links">
+              <a href="index.html" class="nav-link">Home</a>
+              <a href="menu.html" class="nav-link active">Menu</a>
+              <a href="cart.html" class="nav-link">
+                  <i class="fas fa-shopping-cart"></i>
+                  Cart (<span id="cartCount">0</span>)
+              </a>
+          </div>
+      </div>
+  </nav>
+
+  <!-- Error Display -->
+  <div id="errorDisplay"></div>
+
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="loading-screen">
+      <div class="loading-spinner"></div>
+      <p>Loading delicious menu...</p>
+  </div>
+
+  <!-- Menu Content -->
+  <div id="menuContent" class="menu-content" style="display: none;">
+      <div class="container">
+          <div class="menu-header">
+              <h1>Our Delicious Menu</h1>
+              <p>Discover our carefully crafted selection of freshly prepared meals</p>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="category-filter" id="categoryFilter">
+              <!-- Categories will be populated by JavaScript -->
+          </div>
+
+          <!-- Menu Grid -->
+          <div class="menu-grid" id="menuGrid">
+              <!-- Menu items will be populated by JavaScript -->
+          </div>
+
+          <!-- No Items Message -->
+          <div id="noItemsMessage" class="no-items" style="display: none;">
+              <i class="fas fa-shopping-cart"></i>
+              <h3>No items found</h3>
+              <p>Try selecting a different category</p>
+          </div>
+      </div>
+  </div>
+
+  <script>
+    // Enhanced error handling and debugging
+    window.onerror = function(msg, url, lineNo, columnNo, error) {
+      const errorDisplay = document.getElementById('errorDisplay');
+      if (errorDisplay) {
+        errorDisplay.innerHTML += `
+          <div class="error-message">
+            <strong>JavaScript Error:</strong><br>
+            Message: ${msg}<br>
+            File: ${url}<br>
+            Line: ${lineNo}, Column: ${columnNo}<br>
+            Error: ${error}
+          </div>
+        `;
+      }
+      console.error('JavaScript Error:', msg, url, lineNo, columnNo, error);
+      return false;
+    };
+
+    // Debug info updater
+    function updateDebugInfo() {
+      const debugInfo = document.getElementById('debugInfo');
+      if (debugInfo) {
+        debugInfo.innerHTML = `
+          DOM Ready: ${document.readyState}<br>
+          Menu Manager: ${typeof menuManager !== 'undefined' ? 'Loaded' : 'Not Loaded'}<br>
+          Cart Items: ${localStorage.getItem('cart') ? JSON.parse(localStorage.getItem('cart')).length : 0}<br>
+          Current Time: ${new Date().toLocaleTimeString()}
+        `;
+      }
+    }
+
+    // Update debug info every second
+    setInterval(updateDebugInfo, 1000);
+    updateDebugInfo();
+  </script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

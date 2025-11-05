@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodieExpress - Delicious Food Delivered Fast</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+      <div class="nav-container">
+          <div class="nav-brand">
+              <a href="index.html">
+                  <h1>FoodieExpress</h1>
+              </a>
+          </div>
+          <div class="nav-links">
+              <a href="index.html" class="nav-link active">Home</a>
+              <a href="menu.html" class="nav-link">Menu</a>
+              <a href="cart.html" class="nav-link">
+                  <i class="fas fa-shopping-cart"></i>
+                  Cart (<span id="cartCount">0</span>)
+              </a>
+          </div>
+      </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+      <div class="hero-content">
+          <h1 class="hero-title">
+              Delicious Food
+              <span class="text-primary">Delivered Fast</span>
+          </h1>
+          <p class="hero-description">
+              Order your favorite meals from our carefully curated menu and get them delivered fresh to your doorstep.
+          </p>
+          <div class="hero-buttons">
+              <button class="btn btn-primary btn-lg" onclick="location.href='menu.html'">View Menu</button>
+              <button class="btn btn-outline btn-lg">Learn More</button>
+          </div>
+      </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+      <div class="container">
+          <div class="features-grid">
+              <div class="feature-card">
+                  <div class="feature-icon">🍕</div>
+                  <h3>Fresh Ingredients</h3>
+                  <p>We use only the freshest ingredients to prepare your meals with love and care.</p>
+              </div>
+              <div class="feature-card">
+                  <div class="feature-icon">🚚</div>
+                  <h3>Fast Delivery</h3>
+                  <p>Get your food delivered hot and fresh within 30 minutes of ordering.</p>
+              </div>
+              <div class="feature-card">
+                  <div class="feature-icon">⭐</div>
+                  <h3>Quality Service</h3>
+                  <p>Our commitment to quality ensures you get the best dining experience every time.</p>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Menu - FoodieExpress</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f9fafb;
+      color: #333;
+    }
+
+    .navbar {
+      background: white;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      padding: 1rem 0;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-brand h1 {
+      color: #ea580c;
+      font-size: 1.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: #374151;
+      text-decoration: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.375rem;
+    }
+
+    .nav-link:hover {
+      color: #ea580c;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .menu-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .category-filter {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background-color: #ea580c;
+      color: white;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #ea580c;
+      border: 1px solid #ea580c;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-item {
+      background: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .menu-item-content {
+      padding: 1rem;
+    }
+
+    .menu-item-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-item-description {
+      color: #6b7280;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .menu-item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .menu-item-price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #ea580c;
+    }
+
+    .menu-item-time {
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      gap: 0.25rem;
+    }
+
+    .badge-success {
+      background-color: #059669;
+      color: white;
+    }
+
+    .badge-danger {
+      background-color: #dc2626;
+      color: white;
+    }
+
+    .cart-count {
+      background: #ea580c;
+      color: white;
+      border-radius: 50%;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+      margin-left: 0.5rem;
+    }
+
+    .success-message {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: #10b981;
+      color: white;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+      
+      .category-filter {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="index.html">
+          <h1>FoodieExpress</h1>
+        </a>
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Menu</a>
+        <a href="cart.html" class="nav-link">
+          <i class="fas fa-shopping-cart"></i>
+          Cart <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Menu Content -->
+  <div class="container">
+    <div class="menu-header">
+      <h1>Our Delicious Menu</h1>
+      <p>Discover our carefully crafted selection of freshly prepared meals</p>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="category-filter" id="categoryFilter">
+      <!-- Categories will be populated by JavaScript -->
+    </div>
+
+    <!-- Menu Grid -->
+    <div class="menu-grid" id="menuGrid">
+      <!-- Menu items will be populated by JavaScript -->
+    </div>
+  </div>
+
+  <script>
+    // Simple, working menu implementation
+    const menuItems = [
+      {
+        id: 1,
+        name: "Margherita Pizza",
+        description: "Classic pizza with fresh tomatoes, mozzarella, and basil",
+        price: 1079,
+        category: "Italian",
+        isVegetarian: true,
+        isSpicy: false,
+        preparationTime: "15-20 mins",
+      },
+      {
+        id: 2,
+        name: "Chicken Burger",
+        description: "Grilled chicken breast with lettuce, tomato, and mayo",
+        price: 829,
+        category: "American",
+        isVegetarian: false,
+        isSpicy: false,
+        preparationTime: "12-15 mins",
+      },
+      {
+        id: 3,
+        name: "Caesar Salad",
+        description: "Fresh romaine lettuce with parmesan, croutons, and caesar dressing",
+        price: 746,
+        category: "Salads",
+        isVegetarian: true,
+        isSpicy: false,
+        preparationTime: "8-10 mins",
+      },
+      {
+        id: 4,
+        name: "Butter Chicken",
+        description: "Tender chicken in rich tomato and butter curry sauce",
+        price: 1350,
+        category: "Indian",
+        isVegetarian: false,
+        isSpicy: true,
+        preparationTime: "20-25 mins",
+      },
+      {
+        id: 5,
+        name: "Paneer Tikka",
+        description: "Grilled cottage cheese with aromatic spices and mint chutney",
+        price: 950,
+        category: "Indian",
+        isVegetarian: true,
+        isSpicy: true,
+        preparationTime: "15-18 mins",
+      },
+      {
+        id: 6,
+        name: "Chocolate Cake",
+        description: "Rich chocolate cake with chocolate frosting",
+        price: 580,
+        category: "Desserts",
+        isVegetarian: true,
+        isSpicy: false,
+        preparationTime: "5-8 mins",
+      }
+    ];
+
+    let selectedCategory = "All";
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+    function getCategories() {
+      const categories = ["All"];
+      const uniqueCategories = [...new Set(menuItems.map(item => item.category))];
+      return categories.concat(uniqueCategories);
+    }
+
+    function renderCategories() {
+      const categoryFilter = document.getElementById('categoryFilter');
+      const categories = getCategories();
+      
+      categoryFilter.innerHTML = categories.map(category => `
+        <button class="btn ${selectedCategory === category ? 'btn-primary' : 'btn-outline'}" 
+                onclick="filterByCategory('${category}')">
+          ${category}
+        </button>
+      `).join('');
+    }
+
+    function filterByCategory(category) {
+      selectedCategory = category;
+      renderCategories();
+      renderMenu();
+    }
+
+    function getFilteredItems() {
+      if (selectedCategory === "All") {
+        return menuItems;
+      }
+      return menuItems.filter(item => item.category === selectedCategory);
+    }
+
+    function renderMenu() {
+      const menuGrid = document.getElementById('menuGrid');
+      const filteredItems = getFilteredItems();
+      
+      menuGrid.innerHTML = filteredItems.map(item => `
+        <div class="menu-item">
+          <img src="https://via.placeholder.com/300x200/ea580c/white?text=${encodeURIComponent(item.name)}" 
+               alt="${item.name}">
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">${item.name}</h3>
+            <p class="menu-item-description">${item.description}</p>
+            <div style="margin-bottom: 0.5rem;">
+              ${item.isVegetarian ? '<span class="badge badge-success"><i class="fas fa-leaf"></i> Veg</span>' : ''}
+              ${item.isSpicy ? '<span class="badge badge-danger"><i class="fas fa-fire"></i> Spicy</span>' : ''}
+            </div>
+            <div class="menu-item-footer">
+              <div class="menu-item-price">₹${item.price}</div>
+              <div class="menu-item-time">
+                <i class="fas fa-clock"></i> ${item.preparationTime}
+              </div>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="addToCart(${item.id})">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(itemId) {
+      const item = menuItems.find(item => item.id === itemId);
+      if (!item) return;
+
+      const existingItem = cart.find(cartItem => cartItem.id === itemId);
+      
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      showSuccessMessage(`${item.name} added to cart!`);
+    }
+
+    function updateCartCount() {
+      const cartCount = document.getElementById('cartCount');
+      const count = cart.reduce((total, item) => total + item.quantity, 0);
+      cartCount.textContent = count;
+    }
+
+    function showSuccessMessage(message) {
+      // Remove existing messages
+      const existing = document.querySelectorAll('.success-message');
+      existing.forEach(msg => msg.remove());
+
+      const messageEl = document.createElement('div');
+      messageEl.className = 'success-message';
+      messageEl.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+      document.body.appendChild(messageEl);
+
+      setTimeout(() => {
+        messageEl.remove();
+      }, 3000);
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      renderCategories();
+      renderMenu();
+      updateCartCount();
+    });
+  </script>
+</body>
+</html>
